@@ -1,0 +1,6 @@
+.aistudio/
+.git/
+dev-dist/
+.ak-data/
+*.log
+.DS_Store

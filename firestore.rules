@@ -1,0 +1,130 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 4 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwnerEmail() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == 'kumarankit37565@gmail.com';
+    }
+
+    function isAdmin() {
+      return isOwnerEmail() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidFeedback(data) {
+      return data.keys().hasAll([
+        'category',
+        'message',
+        'senderName',
+        'senderUsername',
+        'senderEmail',
+        'pageContext',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'category',
+        'message',
+        'senderName',
+        'senderUsername',
+        'senderEmail',
+        'pageContext',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.category is string &&
+      data.category in ['suggestion', 'complaint', 'bug', 'other'] &&
+      data.message is string &&
+      data.message.size() >= 3 &&
+      data.message.size() <= 1500 &&
+      data.senderName is string &&
+      data.senderName.size() >= 1 &&
+      data.senderName.size() <= 60 &&
+      data.senderUsername is string &&
+      data.senderUsername.size() <= 40 &&
+      data.senderEmail is string &&
+      data.senderEmail.size() <= 120 &&
+      data.pageContext is string &&
+      data.pageContext.size() <= 40 &&
+      data.status is string &&
+      data.status in ['unread', 'reviewed'] &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    match /feedback/{feedbackId} {
+      // STRICT OWNER-ONLY READS (Zero student/public read or list access)
+      allow get: if isValidId(feedbackId) && isAdmin();
+      allow list: if isAdmin();
+
+      // Any student on the Home screen can submit validated feedback
+      allow create: if isValidId(feedbackId) &&
+        isValidFeedback(incoming()) &&
+        incoming().status == 'unread' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      // Only verified owner can mark as reviewed/unread
+      allow update: if isValidId(feedbackId) &&
+        isAdmin() &&
+        isValidFeedback(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        incoming().category == existing().category &&
+        incoming().message == existing().message &&
+        incoming().senderName == existing().senderName &&
+        incoming().senderUsername == existing().senderUsername &&
+        incoming().senderEmail == existing().senderEmail &&
+        incoming().pageContext == existing().pageContext &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+
+      // Only verified owner can delete feedback entries
+      allow delete: if isValidId(feedbackId) && isAdmin();
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(adminUid) &&
+        isOwnerEmail() &&
+        incoming().keys().hasAll(['email', 'addedAt']) &&
+        incoming().keys().hasOnly(['email', 'addedAt']) &&
+        incoming().email is string &&
+        incoming().email.size() <= 120 &&
+        incoming().addedAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(adminUid) && isOwnerEmail();
+    }
+  }
+}

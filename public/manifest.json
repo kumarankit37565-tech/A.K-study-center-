@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "A.K Study Center",
+  "short_name": "A.K Study",
+  "description": "कक्षा 10वीं बोर्ड परीक्षा और NCERT अध्ययन पोर्टल: अध्याय नोट्स, इंटरैक्टिव विज्ञान व गणित लैब, सूत्र सूची, अभ्यास क्विज़ और पाठ्यक्रम ट्रैकर।",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#09090b",
+  "background_color": "#09090b",
+  "lang": "hi",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

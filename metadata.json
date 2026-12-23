@@ -1,0 +1,8 @@
+{
+  "name": "A.K Study Center",
+  "description": "Class 10th Board Exam & NCERT Study Portal featuring chapter notes, interactive concept labs, formula sheets, practice quizzes, and syllabus tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
