@@ -37,6 +37,7 @@ import {
 } from '../data/settings';
 import { useI18n } from '../i18n/I18nContext';
 import { AppLanguage, LANGUAGE_OPTIONS } from '../i18n/languages';
+import { usePWAInstall } from '../hooks/usePWAInstall';
 import { StudentAccountProfile } from '../utils/accountSync';
 
 interface StudentSettingsProps {
@@ -86,7 +87,8 @@ export function StudentSettings({
   onLogout,
   onSimulateDeviceReset,
 }: StudentSettingsProps) {
-  const { t, ts, tSubject, lang, isRtl } = useI18n();
+  const { t, ts, tc, tSubject, lang, isRtl } = useI18n();
+  const { isInstalled: isAppInstalled, triggerInstall, openInstallGuide } = usePWAInstall();
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const [confirmAction, setConfirmAction] = useState<ConfirmActionKey>(null);
 
@@ -224,6 +226,82 @@ export function StudentSettings({
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{t('settingsResetDefaultBtn')}</span>
               </button>
+            )}
+          </div>
+        </div>
+
+        {/* 0. Always-Accessible App Download / Install Card (PWA) */}
+        <div className="bg-zinc-900 border border-amber-500/45 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5 min-w-0">
+            <img
+              src="/pwa-192x192.png"
+              alt="A.K Study Center"
+              className="w-11 h-11 rounded-xl border border-amber-400/50 shrink-0"
+            />
+            <div className="min-w-0">
+              <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
+                {lang === 'en'
+                  ? 'Install App (Offline Support)'
+                  : lang === 'ur'
+                    ? 'ایپ انسٹال کریں (آف لائن سپورٹ)'
+                    : tc('ऐप डाउनलोड / इंस्टॉल करें (ऑफ़लाइन सपोर्ट)')}
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-300 mt-0.5 leading-relaxed">
+                {isAppInstalled
+                  ? lang === 'en'
+                    ? 'This app is already installed on your device and ready for offline study.'
+                    : lang === 'ur'
+                      ? 'یہ ایپ پہلے ہی آپ کے ڈیوائس پر انسٹال ہو چکی ہے۔'
+                      : tc('यह ऐप आपके डिवाइस में पहले से इंस्टॉल हो चुका है।')
+                  : lang === 'en'
+                    ? 'Download A.K Study Center to your home screen or desktop for faster launch and offline access.'
+                    : lang === 'ur'
+                      ? 'تیز رفتار اور آف لائن مطالعے کے لیے اسے اپنے موبائل یا کمپیوٹر میں انسٹال کریں۔'
+                      : tc('तेज़ पढ़ाई और बिना इंटरनेट (ऑफ़लाइन) एक्सेस के लिए इस ऐप को अपने फ़ोन या कंप्यूटर में इंस्टॉल करें।')}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {isAppInstalled ? (
+              <span className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/60 text-emerald-300 text-xs sm:text-sm font-semibold">
+                <Check className="w-4 h-4 shrink-0" />
+                <span>
+                  {lang === 'en'
+                    ? 'Installed'
+                    : lang === 'ur'
+                      ? 'انسٹال شدہ'
+                      : tc('इंस्टॉल हो चुका है')}
+                </span>
+              </span>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => void triggerInstall()}
+                  className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <Download className="w-4 h-4 shrink-0" />
+                  <span>
+                    {lang === 'en'
+                      ? 'Install App'
+                      : lang === 'ur'
+                        ? 'ایپ انسٹال کریں'
+                        : tc('ऐप इंस्टॉल करें')}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={openInstallGuide}
+                  className="min-h-[42px] px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-700 hover:border-amber-400/70 text-zinc-200 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  {lang === 'en'
+                    ? 'How to Install'
+                    : lang === 'ur'
+                      ? 'طریقہ دیکھیں'
+                      : tc('इंस्टॉल तरीका')}
+                </button>
+              </>
             )}
           </div>
         </div>

@@ -14,16 +14,10 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         filename: 'sw.js',
         manifest: false,
-        includeAssets: [
-          'favicon.ico',
-          'manifest.json',
-          'apple-touch-icon.png',
-          'pwa-192x192.png',
-          'pwa-512x512.png',
-          'pwa-maskable-512x512.png',
-        ],
+        includeAssets: ['manifest.json'],
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
+          globIgnores: ['**/sw.js', '**/workbox-*.js'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           navigateFallbackDenylist: [/^\/api\//, /^\/(?:app-)?ads\.txt$/],
           runtimeCaching: [

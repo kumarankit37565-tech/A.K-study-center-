@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Check, Minimize2, X } from 'lucide-react';
 import { SubjectId } from './data/curriculum';
 import {
@@ -48,6 +48,9 @@ import { LoginScreen } from './components/LoginScreen';
 import { StudyLoader } from './components/StudyLoader';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { AppSplashScreen } from './components/AppSplashScreen';
+import { PWAInstallBanner } from './components/PWAInstallBanner';
+import { PWAInstallProvider } from './contexts/PWAInstallContext';
 import { FloatingAiTutor } from './components/FloatingAiTutor';
 import {
   requestSyllabusTutorAnswer,
@@ -962,6 +965,8 @@ export default function App() {
   const [syncStatus, setSyncStatus] = useState<'synced' | 'syncing' | 'local'>('synced');
   const [syncRevision, setSyncRevision] = useState<number>(0);
   const [welcomeNotice, setWelcomeNotice] = useState<string | null>(null);
+  const [splashDone, setSplashDone] = useState(false);
+  const handleSplashFinish = useCallback(() => setSplashDone(true), []);
 
   useEffect(() => {
     applyStudentSettingsToDom(settings);
@@ -1181,25 +1186,31 @@ export default function App() {
   return (
     <ErrorBoundary>
       <I18nProvider language={settings.language || 'hi'}>
-        <AppShell
-          settings={settings}
-          activeProfile={activeProfile}
-          completedChapters={completedChapters}
-          syncStatus={syncStatus}
-          welcomeNotice={welcomeNotice}
-          onDismissWelcomeNotice={() => setWelcomeNotice(null)}
-          onUpdateSettings={handleUpdateSettings}
-          onResetSettings={handleResetSettings}
-          onToggleComplete={handleToggleComplete}
-          onClearCompletedChapters={handleClearCompletedChapters}
-          onClearQuizHistory={handleClearQuizHistory}
-          onResetStudyTasks={handleResetStudyTasks}
-          onUpdateProfileInfo={handleUpdateProfileInfo}
-          onLogout={handleLogout}
-          onSimulateDeviceReset={handleSimulateDeviceReset}
-          onLoginSuccess={handleLoginSuccess}
-        />
-        <OfflineIndicator />
+        <PWAInstallProvider>
+          <div className={splashDone ? 'ak-app-enter' : undefined}>
+            <AppShell
+              settings={settings}
+              activeProfile={activeProfile}
+              completedChapters={completedChapters}
+              syncStatus={syncStatus}
+              welcomeNotice={welcomeNotice}
+              onDismissWelcomeNotice={() => setWelcomeNotice(null)}
+              onUpdateSettings={handleUpdateSettings}
+              onResetSettings={handleResetSettings}
+              onToggleComplete={handleToggleComplete}
+              onClearCompletedChapters={handleClearCompletedChapters}
+              onClearQuizHistory={handleClearQuizHistory}
+              onResetStudyTasks={handleResetStudyTasks}
+              onUpdateProfileInfo={handleUpdateProfileInfo}
+              onLogout={handleLogout}
+              onSimulateDeviceReset={handleSimulateDeviceReset}
+              onLoginSuccess={handleLoginSuccess}
+            />
+          </div>
+          {splashDone && <PWAInstallBanner hasTopNavbar={Boolean(activeProfile)} />}
+          <OfflineIndicator />
+          {!splashDone && <AppSplashScreen onFinish={handleSplashFinish} />}
+        </PWAInstallProvider>
       </I18nProvider>
     </ErrorBoundary>
   );
