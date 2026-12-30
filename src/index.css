@@ -12,6 +12,14 @@
     scroll-padding-top: 120px;
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    overscroll-behavior: none;
+  }
+
+  body {
+    overscroll-behavior-y: none;
+    overscroll-behavior: none;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
