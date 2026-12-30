@@ -7,6 +7,8 @@ import { SANSKRIT_STORY_QUIZZES } from './sanskrit/story';
 import { SANSKRIT_DIALOGUE_QUIZZES } from './sanskrit/dialogue';
 import { SANSKRIT_ESSAY1_QUIZZES } from './sanskrit/essay1';
 import { SANSKRIT_ESSAY2_QUIZZES } from './sanskrit/essay2';
+import { SANSKRIT_EXTRA_PART1_QUIZZES } from './sanskrit/extraPart1';
+import { SANSKRIT_EXTRA_PART2_QUIZZES } from './sanskrit/extraPart2';
 
 export type QuizDifficulty = 'easy' | 'medium' | 'hard';
 
@@ -1455,4 +1457,6 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   ...SANSKRIT_DIALOGUE_QUIZZES,
   ...SANSKRIT_ESSAY1_QUIZZES,
   ...SANSKRIT_ESSAY2_QUIZZES,
+  ...SANSKRIT_EXTRA_PART1_QUIZZES,
+  ...SANSKRIT_EXTRA_PART2_QUIZZES,
 ];

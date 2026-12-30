@@ -85,5 +85,92 @@
     ],
     "studyTasks": [],
     "updatedAt": "2026-12-18T13:21:18.127Z"
+  },
+  "kumarankit37565@gmail.com": {
+    "profile": {
+      "name": "Åňĸĩt",
+      "username": "t_km",
+      "email": "kumarankit37565@gmail.com",
+      "createdAt": "2026-12-30T14:30:23.162Z",
+      "lastLoginAt": "2026-12-30T14:30:23.162Z"
+    },
+    "settings": {
+      "language": "hi",
+      "studentName": "Åňĸĩt",
+      "boardName": "बिहार बोर्ड (BSEB) · NCERT",
+      "targetScorePct": 90,
+      "dailyStudyMinutes": 90,
+      "focusSubject": "science",
+      "defaultQuizCount": 10,
+      "defaultDifficulty": "medium",
+      "secondsPerQuestion": 30,
+      "shuffleQuestions": true,
+      "showInstantExplanation": true,
+      "soundEffects": true,
+      "surfaceTheme": "obsidian",
+      "accentTheme": "crimson",
+      "fontScale": "normal",
+      "reduceMotion": false,
+      "aiBoardStepByStep": true,
+      "aiDefaultMarksFormat": "auto"
+    },
+    "completedChapters": [
+      "maths-ch1",
+      "science-ch1",
+      "science-ch6",
+      "science-ch4"
+    ],
+    "quizHistory": [
+      {
+        "id": "1797595468901",
+        "subject": "सभी विषय (मिश्रित) (सामान्य)",
+        "score": 3,
+        "total": 10,
+        "percentage": 30,
+        "dateLabel": "18 दिस॰"
+      },
+      {
+        "id": "1796737733456",
+        "subject": "सामाजिक विज्ञान · अर्थशास्त्र · अध्याय 1 · अर्थव्यवस्था एवं विकास का इतिहास (कठिन)",
+        "score": 1,
+        "total": 3,
+        "percentage": 33,
+        "dateLabel": "8 दिस॰"
+      },
+      {
+        "id": "1796363537974",
+        "subject": "गणित · अध्याय 13 · सांख्यिकी (Statistics) (सामान्य)",
+        "score": 0,
+        "total": 1,
+        "percentage": 0,
+        "dateLabel": "4 दिस॰"
+      },
+      {
+        "id": "1796312305106",
+        "subject": "गणित · अध्याय 1 · वास्तविक संख्याएँ (Real Numbers) (सामान्य)",
+        "score": 0,
+        "total": 1,
+        "percentage": 0,
+        "dateLabel": "3 दिस॰"
+      },
+      {
+        "id": "1796312295680",
+        "subject": "गणित · अध्याय 1 · वास्तविक संख्याएँ (Real Numbers) (सामान्य)",
+        "score": 1,
+        "total": 1,
+        "percentage": 100,
+        "dateLabel": "3 दिस॰"
+      },
+      {
+        "id": "1796299614375",
+        "subject": "गणित · अध्याय 1 · वास्तविक संख्याएँ (Real Numbers) (सामान्य)",
+        "score": 0,
+        "total": 1,
+        "percentage": 0,
+        "dateLabel": "3 दिस॰"
+      }
+    ],
+    "studyTasks": [],
+    "updatedAt": "2026-12-30T14:30:35.616Z"
   }
 }
