@@ -1,5 +1,6 @@
 import { MATHS_CHAPTERS } from './mathsChapters';
 import { SCIENCE_CHAPTERS } from './scienceChapters';
+import { SANSKRIT_CHAPTERS } from './sanskritChapters';
 import { Chapter, FormulaItem, SubjectInfo } from './types';
 
 export type {
@@ -61,6 +62,15 @@ export const SUBJECTS: SubjectInfo[] = [
     image: '/src/assets/images/subject_hindi_1796122557460.jpg',
     accentColor: 'text-amber-700',
     summary: 'काव्य एवं गद्य खंड की सटीक व्याख्या, वाक्य भेद, वाच्य परिवर्तन, पद-परिचय और अलंकार अभ्यास।',
+  },
+  {
+    id: 'sanskrit',
+    name: 'संस्कृत',
+    bookTitle: 'पीयूषम् भाग-2 · पद्य, कथा, संवाद एवं निबन्ध',
+    boardWeightage: '100 अंक बोर्ड परीक्षा',
+    totalChapters: 14,
+    accentColor: 'text-orange-700',
+    summary: 'मङ्गलम् से विश्वशान्तिः तक सभी 14 अध्यायों के अध्यायवार वस्तुनिष्ठ प्रश्न व परीक्षा वर्ष।',
   },
 ];
 
@@ -425,6 +435,7 @@ export const CHAPTERS: Chapter[] = [
   ...MATHS_CHAPTERS,
   ...SCIENCE_CHAPTERS,
   ...OTHER_CHAPTERS,
+  ...SANSKRIT_CHAPTERS,
 ];
 
 export const FORMULAS: FormulaItem[] = [

@@ -43,6 +43,12 @@ export const SUBJECT_TRANSLATIONS: Record<
       boardWeightage: '80 अंक थ्योरी · 20 अंक आंतरिक',
       summary: 'काव्य एवं गद्य खंड की सटीक व्याख्या, वाक्य भेद, वाच्य परिवर्तन, पद-परिचय और अलंकार अभ्यास।',
     },
+    sanskrit: {
+      name: 'संस्कृत',
+      bookTitle: 'पीयूषम् भाग-2 · पद्य, कथा, संवाद एवं निबन्ध',
+      boardWeightage: '100 अंक बोर्ड परीक्षा',
+      summary: 'मङ्गलम् से विश्वशान्तिः तक सभी 14 अध्यायों के अध्यायवार वस्तुनिष्ठ प्रश्न व परीक्षा वर्ष।',
+    },
   },
   en: {
     maths: {
@@ -74,6 +80,12 @@ export const SUBJECT_TRANSLATIONS: Record<
       bookTitle: 'Kshitij Part-2 · Kritika · Grammar',
       boardWeightage: '80 Marks Theory · 20 Marks Internal',
       summary: 'Accurate prose & poetry explanations, sentence types, voice conversion, parsing & figures of speech.',
+    },
+    sanskrit: {
+      name: 'Sanskrit',
+      bookTitle: 'Piyusham Part-2 · Poetry, Stories, Dialogue & Essays',
+      boardWeightage: '100 Marks Board Exam',
+      summary: 'Chapter-wise objective questions with board exam years across all 14 chapters.',
     },
   },
   ur: {
@@ -107,6 +119,12 @@ export const SUBJECT_TRANSLATIONS: Record<
       boardWeightage: '80 نمبر تھیوری · 20 نمبر انٹرنل',
       summary: 'نظم و نثر کی واضح تشریح، جملوں کی اقسام، فعل کی تبدیلی اور صنعتوں کی مشق۔',
     },
+    sanskrit: {
+      name: 'سنسکرت',
+      bookTitle: 'پیوشم حصہ 2 · نظم، کہانی، مکالمہ اور مضمون',
+      boardWeightage: '100 نمبر بورڈ امتحان',
+      summary: 'تمام 14 ابواب کے باب وار معروضی سوالات اور بورڈ امتحانی سال۔',
+    },
   },
   sa: {
     maths: {
@@ -138,6 +156,12 @@ export const SUBJECT_TRANSLATIONS: Record<
       bookTitle: 'क्षितिज भाग-2 · कृतिका · व्याकरणम्',
       boardWeightage: '80 अङ्काः सिद्धान्तः · 20 आन्तरिकम्',
       summary: 'काव्यगद्यखण्डयोः सम्यग् व्याख्या, वाक्यभेदाः, वाच्यपरिवर्तनं, पदपरिचयः अलङ्काराभ्यासश्च।',
+    },
+    sanskrit: {
+      name: 'संस्कृतम्',
+      bookTitle: 'पीयूषम् भाग-2 · पद्यं, कथा, संवादः निबन्धाश्च',
+      boardWeightage: '100 अङ्काः मण्डलपरीक्षा',
+      summary: 'मङ्गलम् आरभ्य विश्वशान्तिः पर्यन्तं चतुर्दशाध्यायानां वस्तुनिष्ठप्रश्नाः परीक्षावर्षाणि च।',
     },
   },
   bn: {
@@ -171,6 +195,12 @@ export const SUBJECT_TRANSLATIONS: Record<
       boardWeightage: '৮০ নম্বর থিওরি · ২০ নম্বর অভ্যন্তরীণ',
       summary: 'কবিতা ও গদ্যের ব্যাখ্যা, বাক্যের প্রকারভেদ, বাচ্য পরিবর্তন ও অলঙ্কার অনুশীলন।',
     },
+    sanskrit: {
+      name: 'সংস্কৃত',
+      bookTitle: 'পীযূষম্ ভাগ-২ · পদ্য, গল্প, সংলাপ ও প্রবন্ধ',
+      boardWeightage: '১০০ নম্বর বোর্ড পরীক্ষা',
+      summary: '১৪টি অধ্যায়ের অধ্যায়ভিত্তিক নৈর্ব্যক্তিক প্রশ্ন ও পরীক্ষার সাল।',
+    },
   },
   mr: {
     maths: {
@@ -202,6 +232,12 @@ export const SUBJECT_TRANSLATIONS: Record<
       bookTitle: 'क्षितिज भाग-२ · कृतिका · व्याकरण',
       boardWeightage: '८० गुण लेखी · २० गुण अंतर्गत',
       summary: 'गद्य व पद्य स्पष्टीकरण, वाक्य प्रकार, प्रयोग आणि अलंकार सराव.',
+    },
+    sanskrit: {
+      name: 'संस्कृत',
+      bookTitle: 'पीयूषम् भाग-२ · पद्य, कथा, संवाद व निबंध',
+      boardWeightage: '१०० गुण बोर्ड परीक्षा',
+      summary: 'सर्व १४ अध्यायांचे अध्यायनिहाय वस्तुनिष्ठ प्रश्न व परीक्षा वर्ष.',
     },
   },
   gu: {
@@ -235,6 +271,12 @@ export const SUBJECT_TRANSLATIONS: Record<
       boardWeightage: '80 ગુણ થિયરી · 20 ગુણ આંતરિક',
       summary: 'કાવ્ય અને ગદ્ય ખંડની સચોટ સમજૂતી, વાક્ય ભેદ અને અલંકાર અભ્યાસ.',
     },
+    sanskrit: {
+      name: 'સંસ્કૃત',
+      bookTitle: 'પીયૂષમ્ ભાગ-2 · પદ્ય, કથા, સંવાદ અને નિબંધ',
+      boardWeightage: '100 ગુણ બોર્ડ પરીક્ષા',
+      summary: 'તમામ 14 પ્રકરણોના વૈકલ્પિક પ્રશ્નો અને પરીક્ષા વર્ષ.',
+    },
   },
   pa: {
     maths: {
@@ -266,6 +308,12 @@ export const SUBJECT_TRANSLATIONS: Record<
       bookTitle: 'ਕਸ਼ਿਤਿਜ ਭਾਗ-2 · ਕ੍ਰਿਤਿਕਾ · ਵਿਆਕਰਣ',
       boardWeightage: '80 ਅੰਕ ਥਿਊਰੀ · 20 ਅੰਕ ਅੰਦਰੂਨੀ',
       summary: 'ਕਾਵਿ ਅਤੇ ਗਦ ਦੀ ਸਹੀ ਵਿਆਖਿਆ, ਵਾਕ ਭੇਦ, ਵਾਚ ਪਰਿਵਰਤਨ ਅਤੇ ਅਲੰਕਾਰ ਅਭਿਆਸ।',
+    },
+    sanskrit: {
+      name: 'ਸੰਸਕ੍ਰਿਤ',
+      bookTitle: 'ਪੀਯੂਸ਼ਮ੍ ਭਾਗ-2 · ਪਦ, ਕਥਾ, ਸੰਵਾਦ ਅਤੇ ਨਿਬੰਧ',
+      boardWeightage: '100 ਅੰਕ ਬੋਰਡ ਪ੍ਰੀਖਿਆ',
+      summary: 'ਸਾਰੇ 14 ਅਧਿਆਇਆਂ ਦੇ ਵਸਤੂਨਿਸ਼ਠ ਪ੍ਰਸ਼ਨ ਅਤੇ ਪ੍ਰੀਖਿਆ ਸਾਲ।',
     },
   },
   ta: {
@@ -299,6 +347,12 @@ export const SUBJECT_TRANSLATIONS: Record<
       boardWeightage: '80 மதிப்பெண் எழுத்து · 20 அகமதிப்பீடு',
       summary: 'கவிதை மற்றும் உரைநடை விளக்கம், வாக்கிய வகைகள் மற்றும் இலக்கணப் பயிற்சி.',
     },
+    sanskrit: {
+      name: 'சமஸ்கிருதம்',
+      bookTitle: 'பீயூஷம் பகுதி-2 · செய்யுள், கதை, உரையாடல், கட்டுரை',
+      boardWeightage: '100 மதிப்பெண் வாரியத் தேர்வு',
+      summary: '14 அத்தியாயங்களின் கொள்குறி வினாக்கள் மற்றும் தேர்வு ஆண்டுகள்.',
+    },
   },
   te: {
     maths: {
@@ -331,6 +385,12 @@ export const SUBJECT_TRANSLATIONS: Record<
       boardWeightage: '80 మార్కులు థియరీ · 20 ఇంటర్నల్',
       summary: 'కవిత మరియు గద్య వివరణ, వాక్య భేదాలు మరియు అలంకార అభ్యాసం.',
     },
+    sanskrit: {
+      name: 'సంస్కృతం',
+      bookTitle: 'పీయూషమ్ భాగ్-2 · పద్యం, కథ, సంభాషణ, వ్యాసం',
+      boardWeightage: '100 మార్కులు బోర్డ్ పరీక్ష',
+      summary: '14 అధ్యాయాల ఆబ్జెక్టివ్ ప్రశ్నలు మరియు పరీక్ష సంవత్సరాలు.',
+    },
   },
 };
 
@@ -359,9 +419,9 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       description: 'SI मात्रक, रासायनिक समीकरण और सिद्धांतों के कारण सहित तुरंत उत्तर जाँच।',
     },
     sst: {
-      title: 'सामाजिक विज्ञान (750 रामबाण)',
+      title: 'सामाजिक विज्ञान रामबाण क्विज़',
       boardTag: 'कक्षा 10 सामाजिक विज्ञान · इतिहास, भूगोल, नागरिक शास्त्र व अर्थशास्त्र',
-      subtitle: 'चारों विषयों के 27 अध्यायों में वर्गीकृत 748 वस्तुनिष्ठ प्रश्न',
+      subtitle: 'इतिहास, भूगोल, नागरिक शास्त्र एवं अर्थशास्त्र के अध्यायवार वस्तुनिष्ठ प्रश्न',
       description: 'इतिहास, भूगोल एवं आपदा, नागरिक शास्त्र और अर्थशास्त्र के अध्यायवार बोर्ड प्रश्नों का अभ्यास।',
     },
     english: {
@@ -375,6 +435,12 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       boardTag: 'कक्षा 10 हिंदी · क्षितिज भाग-2, कृतिका एवं व्याकरण',
       subtitle: 'सूरदास के पद, राम-लक्ष्मण-परशुराम संवाद, वाक्य, वाच्य एवं अलंकार',
       description: 'काव्य खंड, गद्य खंड व बोर्ड व्याकरण के वस्तुनिष्ठ प्रश्नों का सटीक अभ्यास।',
+    },
+    sanskrit: {
+      title: 'संस्कृत वस्तुनिष्ठ क्विज़',
+      boardTag: 'कक्षा 10 संस्कृत · पीयूषम् भाग-2 / बोर्ड परीक्षा',
+      subtitle: 'मङ्गलम् से विश्वशान्तिः तक सभी अध्याय (पद्य, कथा, संवाद एवं निबन्ध)',
+      description: 'प्रत्येक अध्याय के वस्तुनिष्ठ प्रश्नों का परीक्षा वर्ष (हरे रंग में) सहित सटीक अभ्यास।',
     },
   },
   en: {
@@ -391,9 +457,9 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       description: 'Instant answer verification with SI units, balanced equations, and scientific reasons.',
     },
     sst: {
-      title: 'Social Science (750 Question Bank)',
+      title: 'Social Science Objective Quiz',
       boardTag: 'Class 10 Social Science · History, Geography, Civics & Economics',
-      subtitle: '748 MCQs organized across 27 chapters from all 4 subjects',
+      subtitle: 'Chapter-wise objective questions across History, Geography, Civics & Economics',
       description: 'Chapter-wise practice for History, Geography & Disasters, Civics, and Economics.',
     },
     english: {
@@ -407,6 +473,12 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       boardTag: 'Class 10 Hindi · Kshitij Part-2, Kritika & Grammar',
       subtitle: 'Surdas, Ram-Lakshman-Parshuram Samvad, Sentence, Voice & Alankar',
       description: 'Focused board-pattern MCQ practice across Poetry, Prose & Hindi Grammar.',
+    },
+    sanskrit: {
+      title: 'Sanskrit Objective Quiz',
+      boardTag: 'Class 10 Sanskrit · Piyusham Part-2 / Board Exam',
+      subtitle: 'All chapters from Mangalam to Vishwashanti (Poetry, Story, Dialogue & Essays)',
+      description: 'Chapter-wise objective MCQ practice with board exam years highlighted in green.',
     },
   },
   ur: {
@@ -423,9 +495,9 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       description: 'SI اکائیوں، کیمیائی مساوات اور سائنسی وجوہات کے ساتھ فوری جانچ۔',
     },
     sst: {
-      title: 'سماجی علوم (750 اہم سوالات)',
+      title: 'سماجی علوم معروضی کوئز',
       boardTag: 'جماعت دہم سماجی علوم · تاریخ، جغرافیہ، شہریت و معاشیات',
-      subtitle: 'چاروں مضامین کے 27 ابواب میں منقسم 748 معروضی سوالات',
+      subtitle: 'تاریخ، جغرافیہ، شہریت اور معاشیات کے باب وار معروضی سوالات',
       description: 'تاریخ، جغرافیہ، شہریت اور معاشیات کے باب وار بورڈ سوالات کی مشق۔',
     },
     english: {
@@ -439,6 +511,12 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       boardTag: 'جماعت دہم ہندی · کشتیج حصہ 2، کرتیکا اور قواعد',
       subtitle: 'نظم و نثر اسباق، جملے، فعل اور صنعتوں کی مشق',
       description: 'نظم، نثر اور بورڈ گرامر کے معروضی سوالات کی درست مشق۔',
+    },
+    sanskrit: {
+      title: 'سنسکرت معروضی کوئز',
+      boardTag: 'جماعت دہم سنسکرت · پیوشم حصہ 2 / بورڈ امتحان',
+      subtitle: 'منگلم سے وشو شانتی تک تمام ابواب',
+      description: 'ہر باب کے معروضی سوالات امتحانی سال کے ساتھ۔',
     },
   },
   sa: {
@@ -455,9 +533,9 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       description: 'SI मात्रकैः रासायनिकसमीकरणैश्च सह तत्काल-उत्तरपरीक्षणम्।',
     },
     sst: {
-      title: 'सामाजिकविज्ञानम् (750 प्रश्नाः)',
+      title: 'सामाजिकविज्ञान-प्रश्नोत्तरी',
       boardTag: 'दशमकक्षा सामाजिकविज्ञानम् · इतिहास-भूगोल-नागरिक-अर्थशास्त्राणि',
-      subtitle: 'चतुर्णां विषयाणां 27 अध्यायेषु विभक्ताः 748 वस्तुनिष्ठप्रश्नाः',
+      subtitle: 'इतिहास-भूगोल-नागरिक-अर्थशास्त्राणाम् अध्यायवार-वस्तुनिष्ठप्रश्नाः',
       description: 'इतिहासस्य, भूगोलस्य, नागरिकशास्त्रस्य अर्थशास्त्रस्य च अध्यायवारः अभ्यासः।',
     },
     english: {
@@ -471,6 +549,12 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       boardTag: 'दशमकक्षा हिन्दी · क्षितिज भाग-2, कृतिका व्याकरणं च',
       subtitle: 'काव्यखण्डः, गद्यखण्डः, वाक्य-वाच्य-अलङ्काराभ्यासः',
       description: 'काव्य-गद्य-व्याकरणयोः वस्तुनिष्ठप्रश्नानां सम्यग् अभ्यासः।',
+    },
+    sanskrit: {
+      title: 'संस्कृत-वस्तुनिष्ठ-प्रश्नोत्तरी',
+      boardTag: 'दशमकक्षा संस्कृतम् · पीयूषम् भाग-2 / मण्डलपरीक्षा',
+      subtitle: 'मङ्गलम् आरभ्य विश्वशान्तिः पर्यन्तं सर्वे अध्यायाः',
+      description: 'प्रत्येकाध्यायस्य वस्तुनिष्ठप्रश्नानां परीक्षावर्षेण सह अभ्यासः।',
     },
   },
   bn: {
@@ -487,9 +571,9 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       description: 'SI একক ও রাসায়নিক সমীকরণসহ তাৎক্ষণিক উত্তর যাচাই।',
     },
     sst: {
-      title: 'সমাজবিজ্ঞান (৭৫০ প্রশ্ন ব্যাংক)',
+      title: 'সমাজবিজ্ঞান এমসিকিউ কুইজ',
       boardTag: 'দশম শ্রেণি সমাজবিজ্ঞান · ইতিহাস, ভূগোল, পৌরনীতি ও অর্থনীতি',
-      subtitle: '৪টি বিষয়ের ২৭টি অধ্যায়ে সাজানো ৭৪৮টি প্রশ্ন',
+      subtitle: 'ইতিহাস, ভূগোল, পৌরনীতি ও অর্থনীতির অধ্যায়ভিত্তিক প্রশ্ন',
       description: 'ইতিহাস, ভূগোল, পৌরনীতি এবং অর্থনীতির অধ্যায়ভিত্তিক অনুশীলন।',
     },
     english: {
@@ -503,6 +587,12 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       boardTag: 'দশম শ্রেণি হিন্দি · ক্ষিতিজ, কৃতিকা ও ব্যাকরণ',
       subtitle: 'কবিতা, গদ্য, বাক্য, বাচ্য ও অলঙ্কার অনুশীলন',
       description: 'কবিতা, গদ্য এবং বোর্ড ব্যাকরণের প্রশ্ন অনুশীলন।',
+    },
+    sanskrit: {
+      title: 'সংস্কৃত এমসিকিউ কুইজ',
+      boardTag: 'দশম শ্রেণি সংস্কৃত · পীযূষম্ ভাগ-২ / বোর্ড পরীক্ষা',
+      subtitle: 'মঙ্গলম্ থেকে বিশ্বশান্তি পর্যন্ত সকল অধ্যায়',
+      description: 'প্রতিটি অধ্যায়ের নৈর্ব্যক্তিক প্রশ্ন পরীক্ষার সালসহ অনুশীলন।',
     },
   },
   mr: {
@@ -519,9 +609,9 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       description: 'SI एकके व रासायनिक समीकरणांसह त्वरित तपासणी.',
     },
     sst: {
-      title: 'सामाजिक शास्त्र (७५० प्रश्नसंच)',
+      title: 'सामाजिक शास्त्र वस्तुनिष्ठ क्विझ',
       boardTag: 'इयत्ता १० वी सामाजिक शास्त्र · इतिहास, भूगोल, नागरिकशास्त्र व अर्थशास्त्र',
-      subtitle: '४ विषयांच्या २७ अध्यायांमधील ७४८ वस्तुनिष्ठ प्रश्न',
+      subtitle: 'इतिहास, भूगोल, नागरिकशास्त्र व अर्थशास्त्राचे अध्यायनिहाय प्रश्न',
       description: 'इतिहास, भूगोल, नागरिकशास्त्र आणि अर्थशास्त्राचा सराव.',
     },
     english: {
@@ -535,6 +625,12 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       boardTag: 'इयत्ता १० वी हिंदी · क्षितिज, कृतिका व व्याकरण',
       subtitle: 'काव्य, गद्य, वाक्य प्रकार आणि अलंकार सराव',
       description: 'बोर्ड परीक्षेसाठी हिंदी वस्तुनिष्ठ प्रश्नांचा सराव.',
+    },
+    sanskrit: {
+      title: 'संस्कृत वस्तुनिष्ठ क्विझ',
+      boardTag: 'इयत्ता १० वी संस्कृत · पीयूषम् भाग-२ / बोर्ड परीक्षा',
+      subtitle: 'मङ्गलम् ते विश्वशान्तिः सर्व अध्याय',
+      description: 'प्रत्येक अध्यायाच्या वस्तुनिष्ठ प्रश्नांचा परीक्षा वर्षासह सराव.',
     },
   },
   gu: {
@@ -551,9 +647,9 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       description: 'SI એકમો અને રાસાયણિક સમીકરણો સાથે ત્વરિત ચકાસણી.',
     },
     sst: {
-      title: 'સામાજિક વિજ્ઞાન (750 પ્રશ્ન બેંક)',
+      title: 'સામાજિક વિજ્ઞાન MCQ ક્વિઝ',
       boardTag: 'ધોરણ 10 સામાજિક વિજ્ઞાન · ઇતિહાસ, ભૂગોળ, નાગરિકશાસ્ત્ર અને અર્થશાસ્ત્ર',
-      subtitle: 'ચારેય વિષયોના 27 પ્રકરણોમાં 748 પ્રશ્નો',
+      subtitle: 'ઇતિહાસ, ભૂગોળ, નાગરિકશાસ્ત્ર અને અર્થશાસ્ત્રના પ્રકરણવાર પ્રશ્નો',
       description: 'ઇતિહાસ, ભૂગોળ, નાગરિકશાસ્ત્ર અને અર્થશાસ્ત્રનો પ્રકરણવાર અભ્યાસ.',
     },
     english: {
@@ -567,6 +663,12 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       boardTag: 'ધોરણ 10 હિન્દી · ક્ષિતિજ, કૃતિકા અને વ્યાકરણ',
       subtitle: 'કાવ્ય, ગદ્ય, વાક્ય ભેદ અને અલંકાર અભ્યાસ',
       description: 'કાવ્ય, ગદ્ય અને બોર્ડ વ્યાકરણના પ્રશ્નોનો અભ્યાસ.',
+    },
+    sanskrit: {
+      title: 'સંસ્કૃત MCQ ક્વિઝ',
+      boardTag: 'ધોરણ 10 સંસ્કૃત · પીયૂષમ્ ભાગ-2 / બોર્ડ પરીક્ષા',
+      subtitle: 'મંગલમ્ થી વિશ્વશાંતિ સુધીના તમામ પ્રકરણો',
+      description: 'દરેક પ્રકરણના વૈકલ્પિક પ્રશ્નોનો પરીક્ષા વર્ષ સાથે અભ્યાસ.',
     },
   },
   pa: {
@@ -583,9 +685,9 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       description: 'SI ਇਕਾਈਆਂ ਅਤੇ ਰਸਾਇਣਕ ਸਮੀਕਰਨਾਂ ਨਾਲ ਤੁਰੰਤ ਜਾਂਚ।',
     },
     sst: {
-      title: 'ਸਮਾਜਿਕ ਵਿਗਿਆਨ (750 ਪ੍ਰਸ਼ਨ ਬੈਂਕ)',
+      title: 'ਸਮਾਜਿਕ ਵਿਗਿਆਨ ਔਬਜੈਕਟਿਵ ਕੁਇਜ਼',
       boardTag: 'ਜਮਾਤ 10 ਸਮਾਜਿਕ ਵਿਗਿਆਨ · ਇਤਿਹਾਸ, ਭੂਗੋਲ, ਨਾਗਰਿਕ ਸ਼ਾਸਤਰ, ਅਰਥ-ਸ਼ਾਸਤਰ',
-      subtitle: '27 ਅਧਿਆਇਆਂ ਵਿੱਚ ਵੰਡੇ 748 ਪ੍ਰਸ਼ਨ',
+      subtitle: 'ਇਤਿਹਾਸ, ਭੂਗੋਲ, ਨਾਗਰਿਕ ਸ਼ਾਸਤਰ ਅਤੇ ਅਰਥ-ਸ਼ਾਸਤਰ ਦੇ ਅਧਿਆਇਵਾਰ ਪ੍ਰਸ਼ਨ',
       description: 'ਇਤਿਹਾਸ, ਭੂਗੋਲ, ਨਾਗਰਿਕ ਸ਼ਾਸਤਰ ਅਤੇ ਅਰਥ-ਸ਼ਾਸਤਰ ਦਾ ਅਭਿਆਸ।',
     },
     english: {
@@ -599,6 +701,12 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       boardTag: 'ਜਮਾਤ 10 ਹਿੰਦੀ · ਕਸ਼ਿਤਿਜ, ਕ੍ਰਿਤਿਕਾ ਅਤੇ ਵਿਆਕਰਣ',
       subtitle: 'ਕਾਵਿ, ਗਦ, ਵਾਕ, ਵਾਚ ਅਤੇ ਅਲੰਕਾਰ ਅਭਿਆਸ',
       description: 'ਬੋਰਡ ਪੈਟਰਨ ਮੁਤਾਬਕ ਹਿੰਦੀ ਪ੍ਰਸ਼ਨਾਂ ਦਾ ਅਭਿਆਸ।',
+    },
+    sanskrit: {
+      title: 'ਸੰਸਕ੍ਰਿਤ ਔਬਜੈਕਟਿਵ ਕੁਇਜ਼',
+      boardTag: 'ਜਮਾਤ 10 ਸੰਸਕ੍ਰਿਤ · ਪੀਯੂਸ਼ਮ੍ ਭਾਗ-2 / ਬੋਰਡ ਪ੍ਰੀਖਿਆ',
+      subtitle: 'ਮੰਗਲਮ੍ ਤੋਂ ਵਿਸ਼ਵਸ਼ਾਂਤੀ ਤੱਕ ਸਾਰੇ ਅਧਿਆਇ',
+      description: 'ਹਰ ਅਧਿਆਇ ਦੇ ਵਸਤੂਨਿਸ਼ਠ ਪ੍ਰਸ਼ਨਾਂ ਦਾ ਪ੍ਰੀਖਿਆ ਸਾਲ ਨਾਲ ਅਭਿਆਸ।',
     },
   },
   ta: {
@@ -615,9 +723,9 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       description: 'SI அலகுகள் மற்றும் வேதிச் சமன்பாடுகளுடன் உடனடி விடை சரிபார்ப்பு.',
     },
     sst: {
-      title: 'சமூக அறிவியல் (750 வினா வங்கி)',
+      title: 'சமூக அறிவியல் கொள்குறி வினாடி வினா',
       boardTag: 'வகுப்பு 10 சமூக அறிவியல் · வரலாறு, புவியியல், குடிமையியல், பொருளியல்',
-      subtitle: '4 பாடங்களின் 27 அத்தியாயங்களில் 748 வினாக்கள்',
+      subtitle: 'வரலாறு, புவியியல், குடிமையியல் மற்றும் பொருளியல் அத்தியாய வினாக்கள்',
       description: 'வரலாறு, புவியியல், குடிமையியல் மற்றும் பொருளியல் அத்தியாயப் பயிற்சி.',
     },
     english: {
@@ -631,6 +739,12 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       boardTag: 'வகுப்பு 10 இந்தி · க்ஷிதிஜ், கிருத்திகா & இலக்கணம்',
       subtitle: 'கவிதை, உரைநடை, வாக்கியம் மற்றும் அணிகள் பயிற்சி',
       description: 'வாரியத் தேர்வுக்கான இந்தி வினா-விடைப் பயிற்சி.',
+    },
+    sanskrit: {
+      title: 'சமஸ்கிருதம் கொள்குறி வினாடி வினா',
+      boardTag: 'வகுப்பு 10 சமஸ்கிருதம் · பீயூஷம் பகுதி-2 / வாரியத் தேர்வு',
+      subtitle: 'மங்கலம் முதல் விஸ்வசாந்தி வரை அனைத்து அத்தியாயங்கள்',
+      description: 'தேர்வு ஆண்டுகளுடன் அத்தியாய வாரியான கொள்குறி வினா பயிற்சி.',
     },
   },
   te: {
@@ -647,9 +761,9 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       description: 'SI యూనిట్లు మరియు రసాయన సమీకరణాలతో తక్షణ సమాధాన పరిశీలన.',
     },
     sst: {
-      title: 'సాంఘిక శాస్త్రం (750 ప్రశ్నల నిధి)',
+      title: 'సాంఘిక శాస్త్రం ఆబ్జెక్టివ్ క్విజ్',
       boardTag: '10వ తరగతి సాంఘిక శాస్త్రం · చరిత్ర, భూగోళం, పౌరశాస్త్రం, అర్థశాస్త్రం',
-      subtitle: '27 అధ్యాయాలలో 748 బహుళైచ్ఛిక ప్రశ్నలు',
+      subtitle: 'చరిత్ర, భూగోళం, పౌరశాస్త్రం మరియు అర్థశాస్త్ర అధ్యాయాల ప్రశ్నలు',
       description: 'చరిత్ర, భూగోళం, పౌరశాస్త్రం మరియు అర్థశాస్త్ర అభ్యాసం.',
     },
     english: {
@@ -663,6 +777,12 @@ export const QUIZ_DECK_TRANSLATIONS: Record<
       boardTag: '10వ తరగతి హిందీ · క్షితిజ్, కృతికా & వ్యాకరణం',
       subtitle: 'కవిత్వం, గద్యం, వాక్య భేదాలు మరియు అలంకారాలు',
       description: 'బోర్డ్ పరీక్ష కోసం హిందీ ఆబ్జెక్టివ్ ప్రశ్నల సాధన.',
+    },
+    sanskrit: {
+      title: 'సంస్కృతం ఆబ్జెక్టివ్ క్విజ్',
+      boardTag: '10వ తరగతి సంస్కృతం · పీయూషమ్ భాగ్-2 / బోర్డ్ పరీక్ష',
+      subtitle: 'మంగళమ్ నుండి విశ్వశాంతి వరకు అన్ని అధ్యాయాలు',
+      description: 'పరీక్ష సంవత్సరాలతో అధ్యాయాల వారీగా ఆబ్జెక్టివ్ ప్రశ్నల అభ్యాసం.',
     },
   },
 };

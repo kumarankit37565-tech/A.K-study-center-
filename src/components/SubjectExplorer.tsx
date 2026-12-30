@@ -40,6 +40,7 @@ import {
   MATHS_SUBJECTIVE_TOPICS,
 } from '../data/subjective/mathsSubjective';
 import { PYQ_PAPERS } from '../data/pyqPapers';
+import { QUIZ_QUESTIONS } from '../data/quizzes';
 import { getSubjectColor } from '../data/subjectColors';
 import { useI18n } from '../i18n/I18nContext';
 import { SCIENCE_ANSWER_KEY_PDF } from '../data/scienceChapters';
@@ -124,6 +125,7 @@ export function SubjectExplorer({
   const [searchQuery, setSearchQuery] = useState('');
   const [activeChapterId, setActiveChapterId] = useState<string | null>(null);
   const [openQuestionIndex, setOpenQuestionIndex] = useState<number | null>(0);
+  const [sanskritMcqAnswers, setSanskritMcqAnswers] = useState<Record<string, number>>({});
   const [readerViewTab, setReaderViewTab] = useState<'pdf' | 'notes'>('pdf');
   const [subjectiveChapterFilter, setSubjectiveChapterFilter] = useState<string>('science-ch1');
   const [openSubjectiveId, setOpenSubjectiveId] = useState<string | null>(
@@ -615,8 +617,7 @@ export function SubjectExplorer({
             {tc('अध्याय 1 · वास्तविक संख्याएँ (अतिलघु एवं लघु उत्तरीय)')}
           </p>
           <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-            {tc('गणित सब्जेक्टिव प्रश्न बैंक (Ch 1)')} · {filteredMathsSubjectiveQuestions.length}{' '}
-            {tc('प्रश्न')}
+            {tc('गणित सब्जेक्टिव प्रश्न बैंक (Ch 1)')}
           </h3>
         </div>
 
@@ -861,8 +862,7 @@ export function SubjectExplorer({
                   {tSubject(paper.subjectId).name}
                 </h4>
                 <p className="text-xs text-zinc-400 mt-1 tabular-nums">
-                  {tc(paper.totalMarks)} · {tc(paper.duration)} · {paper.questions.length}{' '}
-                  {t('subjPyqQuestionsSuffix')}
+                  {tc(paper.totalMarks)} · {tc(paper.duration)}
                 </p>
               </button>
             );
@@ -1226,7 +1226,9 @@ export function SubjectExplorer({
                   onClick={() =>
                     onAskAi(
                       `${chTitle} (${chSubjectMeta.name}) के मुख्य बोर्ड परीक्षा प्रश्न व सूत्र स्टेप-बाय-स्टेप समझाइए।`,
-                      activeChapter.subjectId,
+                      activeChapter.subjectId === 'sanskrit'
+                        ? 'all'
+                        : activeChapter.subjectId,
                       true
                     )
                   }
@@ -1330,23 +1332,25 @@ export function SubjectExplorer({
               </div>
 
               {/* Compact Key Concepts */}
-              <div>
-                <h2 className="text-sm font-semibold text-white mb-2.5">
-                  {t('subjModalKeyPoints')}
-                </h2>
-                <div className="divide-y divide-zinc-800 border border-zinc-800 rounded-xl bg-zinc-950/60">
-                  {activeChapter.keyConcepts.map((concept, idx) => (
-                    <div key={idx} className="p-3.5">
-                      <p className={`text-xs sm:text-sm font-semibold ${chClr.mutedText} mb-0.5`}>
-                        0{idx + 1}. {tc(concept.heading)}
-                      </p>
-                      <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                        {tc(concept.detail)}
-                      </p>
-                    </div>
-                  ))}
+              {activeChapter.keyConcepts.length > 0 && (
+                <div>
+                  <h2 className="text-sm font-semibold text-white mb-2.5">
+                    {t('subjModalKeyPoints')}
+                  </h2>
+                  <div className="divide-y divide-zinc-800 border border-zinc-800 rounded-xl bg-zinc-950/60">
+                    {activeChapter.keyConcepts.map((concept, idx) => (
+                      <div key={idx} className="p-3.5">
+                        <p className={`text-xs sm:text-sm font-semibold ${chClr.mutedText} mb-0.5`}>
+                          0{idx + 1}. {tc(concept.heading)}
+                        </p>
+                        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                          {tc(concept.detail)}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Formulas */}
               {activeChapter.formulas.length > 0 && (
@@ -1372,73 +1376,182 @@ export function SubjectExplorer({
                 </div>
               )}
 
-              {/* Questions Accordion */}
-              <div>
-                <h2 className="text-sm font-semibold text-white mb-2.5">
-                  {t('subjModalQuestions')}
-                </h2>
-                <div className="space-y-2">
-                  {activeChapter.importantQuestions.map((q, idx) => {
-                    const isOpen = openQuestionIndex === idx;
-                    return (
-                      <div
-                        key={idx}
-                        className="border border-zinc-800 rounded-xl overflow-hidden bg-zinc-950"
-                      >
+              {/* Questions Accordion OR Sanskrit Objective MCQs */}
+              {activeChapter.subjectId === 'sanskrit' ? (
+                (() => {
+                  const chObjectives = QUIZ_QUESTIONS.filter(
+                    (q) => q.subjectId === 'sanskrit' && q.chapterId === activeChapter.id
+                  );
+                  return (
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h2 className="text-sm font-semibold text-white">
+                          {tc('वस्तुनिष्ठ प्रश्न (Objective MCQs)')}
+                        </h2>
                         <button
                           type="button"
-                          onClick={() => setOpenQuestionIndex(isOpen ? null : idx)}
-                          aria-expanded={isOpen}
-                          className="w-full p-3.5 text-start flex items-start justify-between gap-3 hover:bg-zinc-900 transition-colors cursor-pointer"
+                          onClick={() => onPracticeSubject('sanskrit')}
+                          className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg bg-orange-600 hover:bg-orange-700 text-xs font-semibold text-white transition-colors cursor-pointer"
                         >
-                          <div>
-                            <div className="flex flex-wrap items-center gap-2 text-xs font-mono mb-0.5">
-                              <span className={chClr.text}>
-                                {t('subjQuestionWord')} {idx + 1} · {tc(q.marks)}
-                              </span>
-                              {q.year && (
-                                <span
-                                  dir="ltr"
-                                  className="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-950/75 border border-emerald-500/60 font-bold text-emerald-400 tabular-nums"
+                          <span>{tc('क्विज़ मोड में अभ्यास करें')}</span>
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                      <div className="space-y-3">
+                        {chObjectives.map((q, idx) => {
+                          const chosen = sanskritMcqAnswers[q.id];
+                          const isAnswered = chosen !== undefined;
+                          const isRight = chosen === q.correctIndex;
+                          return (
+                            <div
+                              key={q.id}
+                              className="border border-zinc-800 rounded-xl bg-zinc-950 p-4 space-y-3"
+                            >
+                              <div className="flex flex-wrap items-start justify-between gap-2">
+                                <p className="text-sm font-semibold text-white leading-snug">
+                                  {idx + 1}. {q.question}
+                                </p>
+                                {q.examDate && (
+                                  <span
+                                    dir="ltr"
+                                    className="inline-flex items-center px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/60 text-xs font-mono font-bold text-emerald-400 shrink-0 tabular-nums"
+                                  >
+                                    [{q.examDate}]
+                                  </span>
+                                )}
+                              </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                {q.options.map((opt, optIdx) => {
+                                  const letter = String.fromCharCode(65 + optIdx);
+                                  const isSelected = chosen === optIdx;
+                                  const isCorrectOpt = optIdx === q.correctIndex;
+                                  let btnStyle =
+                                    'bg-zinc-900 border-zinc-800 text-zinc-200 hover:border-orange-500/70 hover:text-white';
+                                  if (isAnswered) {
+                                    if (isCorrectOpt) {
+                                      btnStyle =
+                                        'bg-emerald-950/70 border-emerald-500 text-emerald-200 font-semibold';
+                                    } else if (isSelected) {
+                                      btnStyle =
+                                        'bg-red-950/70 border-red-500 text-red-200';
+                                    } else {
+                                      btnStyle =
+                                        'bg-zinc-900/50 border-zinc-800/70 text-zinc-400';
+                                    }
+                                  }
+                                  return (
+                                    <button
+                                      key={optIdx}
+                                      type="button"
+                                      onClick={() =>
+                                        setSanskritMcqAnswers((prev) => ({
+                                          ...prev,
+                                          [q.id]: optIdx,
+                                        }))
+                                      }
+                                      className={`w-full text-start px-3 py-2 rounded-lg border text-xs sm:text-sm transition-colors flex items-start gap-2 cursor-pointer ${btnStyle}`}
+                                    >
+                                      <span className="font-mono font-bold shrink-0">
+                                        ({letter})
+                                      </span>
+                                      <span>{opt}</span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                              {isAnswered && (
+                                <p
+                                  className={`text-xs leading-relaxed pt-1 border-t border-zinc-800/80 ${
+                                    isRight ? 'text-emerald-300' : 'text-amber-300'
+                                  }`}
                                 >
-                                  [{q.year}]
-                                </span>
+                                  <span className="font-bold">
+                                    {isRight ? tc('सही उत्तर!') : `${tc('सही उत्तर')}: (${String.fromCharCode(65 + q.correctIndex)}) ${q.options[q.correctIndex]}`}
+                                  </span>
+                                  {q.explanation ? ` — ${q.explanation}` : ''}
+                                </p>
                               )}
                             </div>
-                            <span className="text-sm font-semibold text-white">
-                              {tc(q.question)}
-                            </span>
-                          </div>
-                          {isOpen ? (
-                            <ChevronUp className="w-4 h-4 text-zinc-400 shrink-0 mt-1" />
-                          ) : (
-                            <ChevronDown className="w-4 h-4 text-zinc-400 shrink-0 mt-1" />
-                          )}
-                        </button>
-                        {isOpen && (
-                          <div className="px-3.5 pb-3.5 pt-2 border-t border-zinc-800 bg-zinc-900/60 space-y-2.5">
-                            <p className="text-sm text-zinc-200 leading-relaxed">
-                              {tc(q.answer)}
-                            </p>
-                            {onAskAi && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  onAskAi(tc(q.question), activeChapter.subjectId, true)
-                                }
-                                className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg bg-violet-950/70 border border-violet-600/70 text-xs font-semibold text-violet-200 hover:bg-violet-900/70 transition-colors cursor-pointer"
-                              >
-                                <Bot className="w-3.5 h-3.5 shrink-0 text-violet-300" />
-                                <span>{tc('AI से स्टेप-बाय-स्टेप बोर्ड हल पूछें')}</span>
-                              </button>
-                            )}
-                          </div>
-                        )}
+                          );
+                        })}
                       </div>
-                    );
-                  })}
+                    </div>
+                  );
+                })()
+              ) : (
+                <div>
+                  <h2 className="text-sm font-semibold text-white mb-2.5">
+                    {t('subjModalQuestions')}
+                  </h2>
+                  <div className="space-y-2">
+                    {activeChapter.importantQuestions.map((q, idx) => {
+                      const isOpen = openQuestionIndex === idx;
+                      return (
+                        <div
+                          key={idx}
+                          className="border border-zinc-800 rounded-xl overflow-hidden bg-zinc-950"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setOpenQuestionIndex(isOpen ? null : idx)}
+                            aria-expanded={isOpen}
+                            className="w-full p-3.5 text-start flex items-start justify-between gap-3 hover:bg-zinc-900 transition-colors cursor-pointer"
+                          >
+                            <div>
+                              <div className="flex flex-wrap items-center gap-2 text-xs font-mono mb-0.5">
+                                <span className={chClr.text}>
+                                  {t('subjQuestionWord')} {idx + 1} · {tc(q.marks)}
+                                </span>
+                                {q.year && (
+                                  <span
+                                    dir="ltr"
+                                    className="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-950/75 border border-emerald-500/60 font-bold text-emerald-400 tabular-nums"
+                                  >
+                                    [{q.year}]
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-sm font-semibold text-white">
+                                {tc(q.question)}
+                              </span>
+                            </div>
+                            {isOpen ? (
+                              <ChevronUp className="w-4 h-4 text-zinc-400 shrink-0 mt-1" />
+                            ) : (
+                              <ChevronDown className="w-4 h-4 text-zinc-400 shrink-0 mt-1" />
+                            )}
+                          </button>
+                          {isOpen && (
+                            <div className="px-3.5 pb-3.5 pt-2 border-t border-zinc-800 bg-zinc-900/60 space-y-2.5">
+                              <p className="text-sm text-zinc-200 leading-relaxed">
+                                {tc(q.answer)}
+                              </p>
+                              {onAskAi && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    onAskAi(
+                                      tc(q.question),
+                                      activeChapter.subjectId === 'sanskrit'
+                                        ? 'all'
+                                        : activeChapter.subjectId,
+                                      true
+                                    )
+                                  }
+                                  className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg bg-violet-950/70 border border-violet-600/70 text-xs font-semibold text-violet-200 hover:bg-violet-900/70 transition-colors cursor-pointer"
+                                >
+                                  <Bot className="w-3.5 h-3.5 shrink-0 text-violet-300" />
+                                  <span>{tc('AI से स्टेप-बाय-स्टेप बोर्ड हल पूछें')}</span>
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className={`p-3.5 rounded-xl ${chClr.bgSoft} border ${chClr.bannerBorder}`}>
                 <p className={`text-xs font-semibold ${chClr.text} mb-0.5`}>
@@ -1535,12 +1648,19 @@ export function SubjectExplorer({
             data-photo-card="true"
             className="relative rounded-2xl overflow-hidden border border-zinc-800 mb-5"
           >
-            <SafeImage
-              src={selectedSubjectMeta.image || ''}
-              alt={lSubj.name}
-              fallbackLabel={lSubj.name}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
+            {selectedSubjectMeta.image ? (
+              <SafeImage
+                src={selectedSubjectMeta.image}
+                alt={lSubj.name}
+                fallbackLabel={lSubj.name}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className={`absolute inset-0 bg-gradient-to-br ${clr.bannerGradient}`}
+              />
+            )}
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/50"
@@ -1554,7 +1674,7 @@ export function SubjectExplorer({
                   className="text-2xl sm:text-3xl font-bold text-white tracking-tight"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
-                  {lSubj.name} — {tc('सभी अध्याय')} ({subjectAllChapters.length})
+                  {lSubj.name} — {tc('सभी अध्याय')}
                 </h1>
               </div>
 
@@ -1586,7 +1706,7 @@ export function SubjectExplorer({
                     : 'bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white'
                 }`}
               >
-                {tc('अध्याय सूची')} ({subjectAllChapters.length})
+                {tc('अध्याय सूची')}
               </button>
 
               {selectedSubjectMeta.id === 'science' && (
@@ -1832,7 +1952,7 @@ export function SubjectExplorer({
           </p>
         </div>
 
-        {/* 5 Clean Subject Selector Cards */}
+        {/* 6 Clean Subject Selector Cards */}
         <div className="grid grid-cols-1 gap-3.5 mb-8">
           {SUBJECTS.map((subj) => {
             const subjChapters = CHAPTERS.filter((c) => c.subjectId === subj.id);
@@ -1855,12 +1975,19 @@ export function SubjectExplorer({
                     : `border-zinc-800 ${clr.hoverBorder}`
                 } text-start transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${clr.ring}`}
               >
-                <SafeImage
-                  src={subj.image || ''}
-                  alt={lSubj.name}
-                  fallbackLabel={lSubj.name}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
+                {subj.image ? (
+                  <SafeImage
+                    src={subj.image}
+                    alt={lSubj.name}
+                    fallbackLabel={lSubj.name}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    className={`absolute inset-0 bg-gradient-to-br ${clr.bannerGradient}`}
+                  />
+                )}
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/35"

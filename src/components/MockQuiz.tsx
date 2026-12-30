@@ -157,6 +157,8 @@ function SubjectIcon({ subjectId }: { subjectId: QuizSubjectFilter }) {
       return <BookOpen className="w-6 h-6 text-white" />;
     case 'hindi':
       return <Languages className="w-6 h-6 text-white" />;
+    case 'sanskrit':
+      return <BookOpen className="w-6 h-6 text-white" />;
     default:
       return <Layers className="w-6 h-6 text-white" />;
   }
@@ -353,38 +355,6 @@ export function MockQuiz({
       return isAllChapters || selectedChapterIds.includes(getQuestionChapterId(q));
     });
   }, [configSubject, sstSubSubject, isAllChapters, selectedChapterIds]);
-
-  const difficultyCounts = useMemo(() => {
-    const counts: Record<QuizDifficulty, number> = { easy: 0, medium: 0, hard: 0 };
-    for (const q of chapterBasePool) {
-      counts[q.difficulty] += 1;
-    }
-    return counts;
-  }, [chapterBasePool]);
-
-  const chapterQuestionCounts = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const q of UNIQUE_QUIZ_QUESTIONS) {
-      const cid = getQuestionChapterId(q);
-      map[cid] = (map[cid] || 0) + 1;
-    }
-    return map;
-  }, []);
-
-  const sstSubCounts = useMemo(() => {
-    const map: Record<SstSubSubjectId, number> = {
-      history: 0,
-      geography: 0,
-      civics: 0,
-      economics: 0,
-    };
-    for (const q of UNIQUE_QUIZ_QUESTIONS) {
-      if (q.subjectId === 'sst' && q.sstSubject) {
-        map[q.sstSubject] += 1;
-      }
-    }
-    return map;
-  }, []);
 
   // Strict filtered pool matching chosen subject, sub-subject, chapters & difficulty
   const matchingPool = useMemo(() => {
@@ -607,15 +577,12 @@ export function MockQuiz({
               </p>
             </div>
 
-            {/* 5 Separate Subject Quiz Cards */}
+            {/* 6 Separate Subject Quiz Cards */}
             <div className="grid grid-cols-1 gap-4">
               {QUIZ_SUBJECT_DECKS.map((deck) => {
                 const subjInfo = SUBJECTS.find((s) => s.id === deck.subjectId);
                 const lDeck = tQuizDeck(deck.subjectId);
                 const clr = getSubjectColor(deck.subjectId);
-                const poolCount = UNIQUE_QUIZ_QUESTIONS.filter(
-                  (q) => q.subjectId === deck.subjectId
-                ).length;
 
                 return (
                   <div key={deck.subjectId} className="space-y-3">
@@ -625,12 +592,19 @@ export function MockQuiz({
                       onClick={() => openSubjectConfig(deck.subjectId, 'all')}
                       className={`group relative w-full text-start rounded-2xl overflow-hidden border border-zinc-800 ${clr.hoverBorder} hover:shadow-lg active:scale-[0.99] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${clr.ring}`}
                     >
-                      <SafeImage
-                        src={subjInfo?.image || ''}
-                        alt={lDeck.title}
-                        fallbackLabel={lDeck.title}
-                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                      />
+                      {subjInfo?.image ? (
+                        <SafeImage
+                          src={subjInfo.image}
+                          alt={lDeck.title}
+                          fallbackLabel={lDeck.title}
+                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                        />
+                      ) : (
+                        <div
+                          aria-hidden="true"
+                          className={`absolute inset-0 bg-gradient-to-br ${clr.bannerGradient}`}
+                        />
+                      )}
                       <div
                         aria-hidden="true"
                         className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/45"
@@ -647,7 +621,7 @@ export function MockQuiz({
                           </div>
                           <div>
                             <p className={`text-xs font-mono ${clr.text} tabular-nums mb-1`}>
-                              {lDeck.boardTag} · {poolCount} {t('quizUniqueQuestions')}
+                              {lDeck.boardTag}
                             </p>
                             <h3 className="text-xl font-bold text-white leading-snug">
                               {lDeck.title}
@@ -674,10 +648,6 @@ export function MockQuiz({
                     {deck.subjectId === 'sst' && (
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         {SST_SUB_SUBJECTS.map((sub) => {
-                          const chCount = SST_QUIZ_CHAPTERS.filter(
-                            (c) => c.sstSubject === sub.id
-                          ).length;
-                          const qCount = sstSubCounts[sub.id];
                           const sClr = SST_SUB_COLORS[sub.id];
                           const lSub = tSstSub(sub.id);
                           return (
@@ -688,9 +658,6 @@ export function MockQuiz({
                               className={`group text-start rounded-xl bg-zinc-900 border border-zinc-800 ${sClr.borderHover} p-4 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${sClr.ring} flex flex-col justify-between gap-2`}
                             >
                               <div>
-                                <p className={`text-xs font-mono ${sClr.text} tabular-nums`}>
-                                  {chCount} {t('homeStatChaptersSuffix')} · {qCount} {t('settingsQuestionWord')}
-                                </p>
                                 <h4 className={`text-base font-bold text-white mt-0.5 ${sClr.hoverTitle} transition-colors`}>
                                   {lSub.label}
                                 </h4>
@@ -717,7 +684,7 @@ export function MockQuiz({
               <div className="lg:col-span-5 bg-zinc-900 border border-cyan-800/60 rounded-2xl p-6 flex flex-col justify-between space-y-4">
                 <div>
                   <p className="text-xs font-mono text-cyan-400 mb-1">
-                    {t('quizMixedKicker')} · {UNIQUE_QUIZ_QUESTIONS.length} {t('quizUniqueQuestions')}
+                    {t('quizMixedKicker')}
                   </p>
                   <h3 className="text-lg font-bold text-white">
                     {t('quizMixedTitle')}
@@ -947,7 +914,7 @@ export function MockQuiz({
                           }`}
                         >
                           <span>
-                            {tSstSub(sub.id).label} ({sstSubCounts[sub.id]})
+                            {tSstSub(sub.id).label}
                           </span>
                         </button>
                       );
@@ -964,7 +931,7 @@ export function MockQuiz({
                   </h3>
                   <span className="text-xs text-zinc-400 tabular-nums">
                     {isAllChapters
-                      ? `${t('quizConfigAllChaptersSelected')} (${subjectChapters.length})`
+                      ? t('quizConfigAllChaptersSelected')
                       : `${selectedChapterIds.length}/${subjectChapters.length}`}
                   </span>
                 </div>
@@ -987,7 +954,6 @@ export function MockQuiz({
                   {subjectChapters.map((ch) => {
                     const isSelectedChapter =
                       !isAllChapters && selectedChapterIds.includes(ch.id);
-                    const chTotal = chapterQuestionCounts[ch.id] || 0;
                     const chClr = getSubjectColor(ch.subjectId);
                     const chName = tChapterTitle(ch.id, ch.title);
                     const prefix =
@@ -1012,7 +978,7 @@ export function MockQuiz({
                         }`}
                       >
                         <span className="truncate max-w-[260px] sm:max-w-[340px] tabular-nums">
-                          {prefix} ({chTotal})
+                          {prefix}
                         </span>
                         {isSelectedChapter && (
                           <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -1029,8 +995,8 @@ export function MockQuiz({
                   <h3 className="text-base font-bold text-white">
                     {t('quizConfigStep3')}
                   </h3>
-                  <span className="text-xs font-mono text-zinc-400 tabular-nums">
-                    {t('quizConfigAvailableQ')} ({ts(DIFFICULTY_LABELS[difficulty])}): {matchingPool.length}
+                  <span className="text-xs font-mono text-zinc-400">
+                    {ts(DIFFICULTY_LABELS[difficulty])}
                   </span>
                 </div>
 
@@ -1041,7 +1007,6 @@ export function MockQuiz({
                 >
                   {DIFFICULTY_OPTIONS.map((opt) => {
                     const isSelected = difficulty === opt.id;
-                    const countForLevel = difficultyCounts[opt.id];
                     const diffActiveStyle =
                       opt.id === 'easy'
                         ? 'bg-emerald-600 border-emerald-500 text-white shadow-sm'
@@ -1062,13 +1027,6 @@ export function MockQuiz({
                         }`}
                       >
                         <span>{ts(opt.label)}</span>
-                        <span
-                          className={`text-xs font-mono ${
-                            isSelected ? 'text-white/90' : 'text-zinc-400'
-                          }`}
-                        >
-                          ({countForLevel})
-                        </span>
                       </button>
                     );
                   })}

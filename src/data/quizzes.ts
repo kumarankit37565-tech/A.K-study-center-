@@ -2,6 +2,11 @@ import { SubjectId } from './curriculum';
 import { SST_750_QUESTIONS, type SstSubSubjectId } from './sst750Questions';
 import { SCIENCE_PDF_QUIZZES } from './sciencePdfQuizzes';
 import { MATHS_CH1_QUIZZES } from './mathsCh1Quizzes';
+import { SANSKRIT_POETRY_QUIZZES } from './sanskrit/poetry';
+import { SANSKRIT_STORY_QUIZZES } from './sanskrit/story';
+import { SANSKRIT_DIALOGUE_QUIZZES } from './sanskrit/dialogue';
+import { SANSKRIT_ESSAY1_QUIZZES } from './sanskrit/essay1';
+import { SANSKRIT_ESSAY2_QUIZZES } from './sanskrit/essay2';
 
 export type QuizDifficulty = 'easy' | 'medium' | 'hard';
 
@@ -55,6 +60,9 @@ export function getQuestionChapterId(q: QuizQuestion): string {
     }
     return 'eng-ch1';
   }
+  if (q.subjectId === 'sanskrit') {
+    return q.chapterId ?? 'sanskrit-ch1';
+  }
   // hindi
   if (q.chapter.includes('व्याकरण')) return 'hindi-ch3';
   if (q.chapter.includes('गद्य') || q.chapter.includes('कृतिका')) return 'hindi-ch2';
@@ -86,9 +94,9 @@ export const QUIZ_SUBJECT_DECKS: QuizSubjectDeck[] = [
   },
   {
     subjectId: 'sst',
-    title: 'सामाजिक विज्ञान (750 रामबाण)',
+    title: 'सामाजिक विज्ञान रामबाण क्विज़',
     boardTag: 'कक्षा 10 सामाजिक विज्ञान · इतिहास, भूगोल, नागरिक शास्त्र व अर्थशास्त्र',
-    subtitle: 'चारों विषयों के 27 अध्यायों में वर्गीकृत 748 वस्तुनिष्ठ प्रश्न',
+    subtitle: 'इतिहास, भूगोल, नागरिक शास्त्र एवं अर्थशास्त्र के अध्यायवार वस्तुनिष्ठ प्रश्न',
     description: 'इतिहास, भूगोल एवं आपदा, नागरिक शास्त्र और अर्थशास्त्र के अध्यायवार बोर्ड प्रश्नों का अभ्यास।',
   },
   {
@@ -104,6 +112,13 @@ export const QUIZ_SUBJECT_DECKS: QuizSubjectDeck[] = [
     boardTag: 'कक्षा 10 हिंदी · क्षितिज भाग-2, कृतिका एवं व्याकरण',
     subtitle: 'सूरदास के पद, राम-लक्ष्मण-परशुराम संवाद, वाक्य, वाच्य एवं अलंकार',
     description: 'काव्य खंड, गद्य खंड व बोर्ड व्याकरण के वस्तुनिष्ठ प्रश्नों का सटीक अभ्यास।',
+  },
+  {
+    subjectId: 'sanskrit',
+    title: 'संस्कृत वस्तुनिष्ठ क्विज़',
+    boardTag: 'कक्षा 10 संस्कृत · पीयूषम् भाग-2 / बोर्ड परीक्षा',
+    subtitle: 'मङ्गलम् से विश्वशान्तिः तक सभी अध्याय (पद्य, कथा, संवाद एवं निबन्ध)',
+    description: 'प्रत्येक अध्याय के वस्तुनिष्ठ प्रश्नों का परीक्षा वर्ष (हरे रंग में) सहित सटीक अभ्यास।',
   },
 ];
 
@@ -1435,4 +1450,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctIndex: 1,
     explanation: '"धीरे-धीरे" चलने की रीति (तरीका) बता रहा है और क्रिया की विशेषता प्रकट करने वाला अविकारी शब्द है, अतः यह रीतिवाचक क्रियाविशेषण है।',
   },
+  ...SANSKRIT_POETRY_QUIZZES,
+  ...SANSKRIT_STORY_QUIZZES,
+  ...SANSKRIT_DIALOGUE_QUIZZES,
+  ...SANSKRIT_ESSAY1_QUIZZES,
+  ...SANSKRIT_ESSAY2_QUIZZES,
 ];

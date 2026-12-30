@@ -1,4 +1,4 @@
-export type SubjectId = 'maths' | 'science' | 'sst' | 'english' | 'hindi';
+export type SubjectId = 'maths' | 'science' | 'sst' | 'english' | 'hindi' | 'sanskrit';
 
 export interface SubjectInfo {
   id: SubjectId;

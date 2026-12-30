@@ -76,8 +76,8 @@ export function Hero({
         <div className="mt-10 pt-8 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-6">
           <div>
             <p className="text-xs font-medium text-slate-500 mb-1">मुख्य विषय</p>
-            <p className="text-2xl font-bold text-slate-900 tabular-nums">5 विषय</p>
-            <p className="text-xs text-slate-600 mt-0.5">गणित, विज्ञान, सामाजिक, अंग्रेजी, हिंदी</p>
+            <p className="text-2xl font-bold text-slate-900 tabular-nums">6 विषय</p>
+            <p className="text-xs text-slate-600 mt-0.5">गणित, विज्ञान, सामाजिक, अंग्रेजी, हिंदी, संस्कृत</p>
           </div>
 
           <div>

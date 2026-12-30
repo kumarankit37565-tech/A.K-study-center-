@@ -80,6 +80,19 @@ export const SUBJECT_COLORS: Record<SubjectId, SubjectColorStyle> = {
     bannerGradient: 'from-rose-700 via-pink-800 to-zinc-900',
     bannerBorder: 'border-rose-500/45',
   },
+  sanskrit: {
+    text: 'text-orange-400',
+    mutedText: 'text-orange-300',
+    bgSolid: 'bg-orange-600',
+    bgHover: 'hover:bg-orange-700',
+    bgSoft: 'bg-orange-950/50',
+    border: 'border-orange-500',
+    hoverBorder: 'hover:border-orange-400',
+    ring: 'ring-orange-500',
+    progressBar: 'bg-orange-500',
+    bannerGradient: 'from-orange-700 via-amber-800 to-zinc-900',
+    bannerBorder: 'border-orange-500/45',
+  },
 };
 
 export const ALL_SUBJECT_COLOR: SubjectColorStyle = {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ak-study-center-v1';
+const CACHE_NAME = 'ak-study-center-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

@@ -66,6 +66,7 @@ const SUBJECT_ALIASES: Record<SubjectId, string> = {
   sst: 'samajik vigyan social science history geography civics economics इतिहास भूगोल नागरिक अर्थशास्त्र',
   english: 'angrezi english grammar letter prose poetry first flight footprints अंग्रेजी ग्रामर',
   hindi: 'hindi vyakaran kshitij kritika kavya gadya alankar हिंदी व्याकरण क्षितिज कृतिका',
+  sanskrit: 'sanskrit piyusham mangalam bharat mahima niti shloka mandakini alaskatha karmaveer vyaghra karna shastrakara patliputra lekhika sanskara dayananda vishwashanti संस्कृत पीयूषम् मङ्गलम्',
 };
 
 function normalizeSearchText(raw: string): string {
@@ -183,7 +184,7 @@ export function searchEntireApp(
         id: `subj-${subj.id}`,
         categoryLabel: t('navSubjects'),
         title: lSubj.name,
-        subtitle: `${lSubj.bookTitle} · ${subj.totalChapters} ${t('homeStatChaptersSuffix')}`,
+        subtitle: lSubj.bookTitle,
         badge: tc('विषय'),
         accent: 'sky',
         action: { type: 'subject', subjectId: subj.id },
@@ -449,7 +450,7 @@ export function searchEntireApp(
         id: `pyq-paper-${paper.id}`,
         categoryLabel: `${subjName} · PYQ`,
         title: `${subjName} ${tc(paper.year)} (${paper.paperCode})`,
-        subtitle: `${tc(paper.totalMarks)} · ${paper.questions.length} ${t('subjPyqQuestionsSuffix')}`,
+        subtitle: tc(paper.totalMarks),
         badge: 'PYQ',
         accent: 'amber',
         action: {
