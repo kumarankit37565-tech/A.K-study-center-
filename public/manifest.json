@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "A.K Study Center",
-  "short_name": "A.K Study",
+  "short_name": "A.K Study Center",
   "description": "कक्षा 10वीं बोर्ड परीक्षा और NCERT अध्ययन पोर्टल: अध्याय नोट्स, इंटरैक्टिव विज्ञान व गणित लैब, सूत्र सूची, अभ्यास क्विज़ और पाठ्यक्रम ट्रैकर।",
   "start_url": "/",
   "scope": "/",

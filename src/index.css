@@ -607,11 +607,9 @@ html[data-surface="white"] [data-photo-card="true"] input::placeholder {
 @keyframes akAppFadeIn {
   0% {
     opacity: 0.35;
-    transform: scale(0.985);
   }
   100% {
     opacity: 1;
-    transform: scale(1);
   }
 }
 

@@ -686,7 +686,7 @@ function AppShell({
   return (
     <div
       className={`min-h-screen flex flex-col bg-zinc-950 text-zinc-100 ${
-        isProjectFullscreen ? 'pb-4' : 'pt-[105px] sm:pt-[113px] pb-20'
+        isProjectFullscreen ? 'pb-4' : 'pt-[105px] sm:pt-[113px] pb-[calc(4.5rem+env(safe-area-inset-bottom))]'
       }`}
     >
       {!isProjectFullscreen && (
@@ -1187,26 +1187,24 @@ export default function App() {
     <ErrorBoundary>
       <I18nProvider language={settings.language || 'hi'}>
         <PWAInstallProvider>
-          <div className={splashDone ? 'ak-app-enter' : undefined}>
-            <AppShell
-              settings={settings}
-              activeProfile={activeProfile}
-              completedChapters={completedChapters}
-              syncStatus={syncStatus}
-              welcomeNotice={welcomeNotice}
-              onDismissWelcomeNotice={() => setWelcomeNotice(null)}
-              onUpdateSettings={handleUpdateSettings}
-              onResetSettings={handleResetSettings}
-              onToggleComplete={handleToggleComplete}
-              onClearCompletedChapters={handleClearCompletedChapters}
-              onClearQuizHistory={handleClearQuizHistory}
-              onResetStudyTasks={handleResetStudyTasks}
-              onUpdateProfileInfo={handleUpdateProfileInfo}
-              onLogout={handleLogout}
-              onSimulateDeviceReset={handleSimulateDeviceReset}
-              onLoginSuccess={handleLoginSuccess}
-            />
-          </div>
+          <AppShell
+            settings={settings}
+            activeProfile={activeProfile}
+            completedChapters={completedChapters}
+            syncStatus={syncStatus}
+            welcomeNotice={welcomeNotice}
+            onDismissWelcomeNotice={() => setWelcomeNotice(null)}
+            onUpdateSettings={handleUpdateSettings}
+            onResetSettings={handleResetSettings}
+            onToggleComplete={handleToggleComplete}
+            onClearCompletedChapters={handleClearCompletedChapters}
+            onClearQuizHistory={handleClearQuizHistory}
+            onResetStudyTasks={handleResetStudyTasks}
+            onUpdateProfileInfo={handleUpdateProfileInfo}
+            onLogout={handleLogout}
+            onSimulateDeviceReset={handleSimulateDeviceReset}
+            onLoginSuccess={handleLoginSuccess}
+          />
           {splashDone && <PWAInstallBanner hasTopNavbar={Boolean(activeProfile)} />}
           <OfflineIndicator />
           {!splashDone && <AppSplashScreen onFinish={handleSplashFinish} />}

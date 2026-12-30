@@ -73,7 +73,7 @@ export function BottomNav({ activePage, onNavigate }: BottomNavProps) {
   return (
     <nav
       aria-label={t('navBottomAria')}
-      className="fixed bottom-0 left-0 right-0 z-40 bg-zinc-950 border-t border-zinc-800"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-zinc-950 border-t border-zinc-800 shadow-[0_-6px_22px_rgba(0,0,0,0.5)] pb-[env(safe-area-inset-bottom)]"
     >
       <div className="max-w-3xl mx-auto px-2 h-16 grid grid-cols-5 items-center">
         {TABS.map((tab) => {
