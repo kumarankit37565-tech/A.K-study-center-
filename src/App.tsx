@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Minimize2, X } from 'lucide-react';
 import { SubjectId } from './data/curriculum';
 import {
@@ -178,25 +178,206 @@ function AppShell({
   const [aiMessages, setAiMessages] = useState<TutorMessage[]>([]);
   const [aiIsLoading, setAiIsLoading] = useState(false);
 
+  const [showExitHint, setShowExitHint] = useState(false);
+
+  // Mirror navigation state in refs so phone back-button (popstate) never hits stale closures
+  const historyStackRef = useRef<NavHistoryEntry[]>([]);
+  const activePageRef = useRef<AppPage>(activePage);
+  const isProjectFullscreenRef = useRef<boolean>(isProjectFullscreen);
+  const activeProfileRef = useRef<StudentAccountProfile | null>(activeProfile);
+  const ignorePopCountRef = useRef<number>(0);
+  const lastHomeBackAtRef = useRef<number>(0);
+  const exitToastTimerRef = useRef<number | null>(null);
+
+  historyStackRef.current = historyStack;
+  activePageRef.current = activePage;
+  isProjectFullscreenRef.current = isProjectFullscreen;
+  activeProfileRef.current = activeProfile;
+
+  const restoreHomeScroll = useCallback((scrollY: number) => {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        if (scrollY > 0) {
+          window.scrollTo({ top: scrollY, behavior: 'auto' });
+        }
+      });
+    });
+  }, []);
+
+  const hideExitHint = useCallback(() => {
+    if (exitToastTimerRef.current !== null) {
+      window.clearTimeout(exitToastTimerRef.current);
+      exitToastTimerRef.current = null;
+    }
+    setShowExitHint(false);
+  }, []);
+
+  const applyPreviousHistoryEntry = useCallback(
+    (overrideFocusChapterId?: string | null) => {
+      const stack = historyStackRef.current;
+      if (stack.length === 0) return false;
+      const prevEntry = stack[stack.length - 1];
+      const nextStack = stack.slice(0, -1);
+      historyStackRef.current = nextStack;
+      setHistoryStack(nextStack);
+      setSelectedSubjectFilter(prevEntry.subjectFilter);
+      setActiveSubjectChapterId(prevEntry.chapterId ?? null);
+      setActiveSubjectTab(prevEntry.subjectTab ?? 'chapters');
+
+      if (prevEntry.page === 'quiz' && prevEntry.quizPhase) {
+        setQuizPhase(prevEntry.quizPhase);
+      }
+
+      setActivePage(prevEntry.page);
+      hideExitHint();
+
+      if (prevEntry.page === 'home') {
+        restoreHomeScroll(prevEntry.scrollY);
+        return true;
+      }
+
+      if (prevEntry.page === 'subjects') {
+        setSubjectDeepLink({
+          subjectId: prevEntry.subjectFilter,
+          chapterId: prevEntry.chapterId ?? null,
+          tab: prevEntry.subjectTab ?? 'chapters',
+          restoreScrollY: prevEntry.scrollY,
+          focusSubjectId: prevEntry.focusSubjectId,
+          focusChapterId: overrideFocusChapterId || prevEntry.focusChapterId,
+          nonce: Date.now() + Math.random(),
+        });
+        return true;
+      }
+
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ top: prevEntry.scrollY, behavior: 'auto' });
+        });
+      });
+      return true;
+    },
+    [hideExitHint, restoreHomeScroll]
+  );
+
   useEffect(() => {
     if (!isProjectFullscreen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsProjectFullscreen(false);
         void exitBrowserFullscreen();
+        try {
+          if (window.history.state?.akNav === 'fullscreen') {
+            ignorePopCountRef.current += 1;
+            window.history.back();
+          }
+        } catch {
+          // Ignore restricted history contexts
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isProjectFullscreen]);
 
+  // Intercept Android / phone hardware back button & swipe-back in standalone PWA mode
+  useEffect(() => {
+    if (!activeProfile) return;
+
+    try {
+      const currentKind = window.history.state?.akNav;
+      if (currentKind !== 'guard' && currentKind !== 'step' && currentKind !== 'fullscreen') {
+        window.history.replaceState({ akNav: 'exit' }, '');
+        window.history.pushState({ akNav: 'guard' }, '');
+      }
+    } catch {
+      // Ignore restricted history contexts
+    }
+
+    const handlePopState = () => {
+      if (ignorePopCountRef.current > 0) {
+        ignorePopCountRef.current -= 1;
+        return;
+      }
+      if (!activeProfileRef.current) return;
+
+      if (isProjectFullscreenRef.current) {
+        setIsProjectFullscreen(false);
+        void exitBrowserFullscreen();
+        return;
+      }
+
+      if (historyStackRef.current.length > 0) {
+        applyPreviousHistoryEntry();
+        return;
+      }
+
+      if (activePageRef.current !== 'home') {
+        setSelectedSubjectFilter('all');
+        setActiveSubjectChapterId(null);
+        setActiveSubjectTab('chapters');
+        setQuizPhase('setup');
+        setActivePage('home');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        try {
+          window.history.pushState({ akNav: 'guard' }, '');
+        } catch {
+          // Ignore restricted history contexts
+        }
+        return;
+      }
+
+      // Already on Home with empty history stack: require double-back within 2s to exit
+      const now = Date.now();
+      if (now - lastHomeBackAtRef.current < 2000) {
+        hideExitHint();
+        return;
+      }
+      lastHomeBackAtRef.current = now;
+      setShowExitHint(true);
+      if (exitToastTimerRef.current !== null) {
+        window.clearTimeout(exitToastTimerRef.current);
+      }
+      exitToastTimerRef.current = window.setTimeout(() => {
+        setShowExitHint(false);
+        exitToastTimerRef.current = null;
+      }, 2000);
+      try {
+        window.history.pushState({ akNav: 'guard' }, '');
+      } catch {
+        // Ignore restricted history contexts
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      if (exitToastTimerRef.current !== null) {
+        window.clearTimeout(exitToastTimerRef.current);
+        exitToastTimerRef.current = null;
+      }
+    };
+  }, [activeProfile, applyPreviousHistoryEntry, hideExitHint]);
+
   const toggleProjectFullscreen = () => {
     if (!isProjectFullscreen) {
       setIsProjectFullscreen(true);
       void requestBrowserFullscreen(document.documentElement);
+      try {
+        window.history.pushState({ akNav: 'fullscreen' }, '');
+      } catch {
+        // Ignore restricted history contexts
+      }
     } else {
       setIsProjectFullscreen(false);
       void exitBrowserFullscreen();
+      try {
+        if (window.history.state?.akNav === 'fullscreen') {
+          ignorePopCountRef.current += 1;
+          window.history.back();
+        }
+      } catch {
+        // Ignore restricted history contexts
+      }
     }
   };
 
@@ -211,14 +392,26 @@ function AppShell({
         onLoginSuccess={(res) => {
           onLoginSuccess(res);
           setActivePage('home');
+          historyStackRef.current = [];
           setHistoryStack([]);
+          lastHomeBackAtRef.current = 0;
+          hideExitHint();
         }}
       />
     );
   }
 
   const pushHistoryEntry = (entry: NavHistoryEntry) => {
-    setHistoryStack((prev) => [...prev.slice(-24), entry]);
+    const nextStack = [...historyStackRef.current.slice(-24), entry];
+    historyStackRef.current = nextStack;
+    setHistoryStack(nextStack);
+    lastHomeBackAtRef.current = 0;
+    hideExitHint();
+    try {
+      window.history.pushState({ akNav: 'step', depth: nextStack.length }, '');
+    } catch {
+      // Ignore restricted history contexts
+    }
   };
 
   const getCurrentHistorySnapshot = (
@@ -232,16 +425,6 @@ function AppShell({
     scrollY: window.scrollY,
     ...overrides,
   });
-
-  const restoreHomeScroll = (scrollY: number) => {
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        if (scrollY > 0) {
-          window.scrollTo({ top: scrollY, behavior: 'auto' });
-        }
-      });
-    });
-  };
 
   const navigateTo = (page: AppPage) => {
     if (page === activePage) {
@@ -417,42 +600,15 @@ function AppShell({
   };
 
   const handleGoBack = (overrideFocusChapterId?: string | null) => {
-    if (historyStack.length === 0) return;
-    const prevEntry = historyStack[historyStack.length - 1];
-    setHistoryStack((prev) => prev.slice(0, -1));
-    setSelectedSubjectFilter(prevEntry.subjectFilter);
-    setActiveSubjectChapterId(prevEntry.chapterId ?? null);
-    setActiveSubjectTab(prevEntry.subjectTab ?? 'chapters');
-
-    if (prevEntry.page === 'quiz' && prevEntry.quizPhase) {
-      setQuizPhase(prevEntry.quizPhase);
+    if (!applyPreviousHistoryEntry(overrideFocusChapterId)) return;
+    try {
+      if (window.history.state?.akNav === 'step') {
+        ignorePopCountRef.current += 1;
+        window.history.back();
+      }
+    } catch {
+      // Ignore restricted history contexts
     }
-
-    setActivePage(prevEntry.page);
-
-    if (prevEntry.page === 'home') {
-      restoreHomeScroll(prevEntry.scrollY);
-      return;
-    }
-
-    if (prevEntry.page === 'subjects') {
-      setSubjectDeepLink({
-        subjectId: prevEntry.subjectFilter,
-        chapterId: prevEntry.chapterId ?? null,
-        tab: prevEntry.subjectTab ?? 'chapters',
-        restoreScrollY: prevEntry.scrollY,
-        focusSubjectId: prevEntry.focusSubjectId,
-        focusChapterId: overrideFocusChapterId || prevEntry.focusChapterId,
-        nonce: Date.now() + Math.random(),
-      });
-      return;
-    }
-
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        window.scrollTo({ top: prevEntry.scrollY, behavior: 'auto' });
-      });
-    });
   };
 
   const handleExplorerOpenSubject = (subjectId: SubjectId, scrollY: number) => {
@@ -943,6 +1099,15 @@ function AppShell({
         onSubmitQuestion={handleSubmitAiQuestion}
         onExpandFullPage={() => navigateTo('ai')}
       />
+      {showExitHint && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-[calc(4.9rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-zinc-900/95 border border-zinc-700/80 text-zinc-100 text-xs font-medium shadow-xl pointer-events-none whitespace-nowrap"
+        >
+          {tc('बाहर निकलने के लिए फिर से बैक दबाएँ')}
+        </div>
+      )}
     </div>
   );
 }
